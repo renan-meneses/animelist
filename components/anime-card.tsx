@@ -29,13 +29,11 @@ interface AnimeCardProps {
 /** Lazily fetches official streaming platforms when the dropdown opens. */
 function useStreamingLinks(malId: number, enabled: boolean) {
   const [links, setLinks] = useState<StreamingLink[] | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (!enabled || links !== null) return;
 
     let cancelled = false;
-    setIsLoading(true);
     fetch(`/api/streaming/${malId}`)
       .then((response) => (response.ok ? response.json() : { data: [] }))
       .then((payload: { data?: StreamingLink[] }) => {
@@ -43,9 +41,6 @@ function useStreamingLinks(malId: number, enabled: boolean) {
       })
       .catch(() => {
         if (!cancelled) setLinks([]);
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
       });
 
     return () => {
@@ -53,6 +48,8 @@ function useStreamingLinks(malId: number, enabled: boolean) {
     };
   }, [enabled, malId, links]);
 
+  // Derived: fetching while the panel is open but no result arrived yet.
+  const isLoading = enabled && links === null;
   return { links, isLoading };
 }
 
