@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="border-t border-white/5 py-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-xs text-zinc-500 sm:flex-row sm:px-6">
         <p>
-          <span className="font-semibold text-zinc-300">AniCal</span> — anime
+          <span className="font-semibold text-zinc-300">Anime List</span> — anime
           release calendar &amp; dashboard.
         </p>
         <a

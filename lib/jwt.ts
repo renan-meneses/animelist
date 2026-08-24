@@ -5,7 +5,7 @@ import { SignJWT, jwtVerify } from "jose";
  * Kept free of Prisma imports so middleware can use it.
  */
 
-export const AUTH_COOKIE = "anical_token";
+export const AUTH_COOKIE = "anime_list_token";
 
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 

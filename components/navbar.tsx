@@ -2,17 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarDays, LogOut, Menu, Tv, UserRound, X } from "lucide-react";
+import { CalendarDays, LogOut, Menu, UserRound, X } from "lucide-react";
+import Logo from "./logo";
 import { useAuth } from "./auth-provider";
 
 function Brand() {
   return (
     <Link href="/" className="group flex items-center gap-2.5">
-      <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-rose-500 to-violet-600 shadow-lg shadow-rose-500/25 transition-transform group-hover:scale-105">
-        <Tv className="h-5 w-5 text-white" aria-hidden />
-      </span>
+      <Logo
+        className="h-9 w-9 shadow-lg shadow-rose-500/25 transition-transform group-hover:scale-105"
+      />
       <span className="text-lg font-bold tracking-tight">
-        Ani<span className="text-rose-400">Cal</span>
+        Anime <span className="text-rose-400">List</span>
       </span>
     </Link>
   );

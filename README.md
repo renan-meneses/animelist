@@ -1,4 +1,4 @@
-# AniCal — Anime Release Calendar & Dashboard
+# Anime List — Anime Release Calendar & Dashboard
 
 A full-stack web app to track currently airing seasonal anime, see the exact
 day/time each episode drops, and keep a personal favorites dashboard.

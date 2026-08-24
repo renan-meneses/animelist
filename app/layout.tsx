@@ -15,9 +15,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AniCal — Anime Release Calendar",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  ),
+  title: {
+    default: "Anime List — Anime Release Calendar & Dashboard",
+    template: "%s · Anime List",
+  },
   description:
     "Track currently airing anime, see exactly when each episode drops, and save your favorites.",
+  applicationName: "Anime List",
 };
 
 export default function RootLayout({

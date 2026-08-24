@@ -19,6 +19,7 @@ import {
 } from "@/lib/types";
 import { useAuth } from "./auth-provider";
 import { useFavorites } from "./favorites-provider";
+import Logo from "./logo";
 
 interface AnimeCardProps {
   anime: AnimeSummary;
@@ -98,7 +99,9 @@ export function AnimeCard({ anime, priority = false }: AnimeCardProps) {
             className="object-cover transition duration-300 group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="grid h-full place-items-center text-4xl">📺</div>
+          <div className="grid h-full place-items-center bg-gradient-to-br from-zinc-800 to-zinc-900">
+            <Logo className="h-12 w-12 opacity-30" />
+          </div>
         )}
 
         <div
