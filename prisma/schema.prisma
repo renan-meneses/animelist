@@ -1,5 +1,4 @@
 // Prisma schema — Anime Release Calendar & Dashboard
-// Database models (User, Favorite) are introduced in the next milestone.
 
 generator client {
   provider = "prisma-client-js"
@@ -8,4 +7,39 @@ generator client {
 datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  /// bcrypt hash — never expose this field to the client
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  favorites Favorite[]
+}
+
+/// A snapshot of an anime saved by a user.
+/// Fields are denormalized on purpose so the dashboard can render
+/// favorite cards without hitting the Jikan API again.
+model Favorite {
+  id            String   @id @default(cuid())
+  userId        String
+  malId         Int // MyAnimeList ID
+  title         String
+  imageUrl      String?
+  url           String?
+  type          String?
+  episodes      Int?
+  score         Float?
+  broadcastDay  String? // "monday" … "sunday"
+  broadcastTime String? // "23:00" (JST)
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, malId])
+  @@index([userId])
 }
