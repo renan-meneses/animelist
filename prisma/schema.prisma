@@ -1,0 +1,11 @@
+// Prisma schema — Anime Release Calendar & Dashboard
+// Database models (User, Favorite) are introduced in the next milestone.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
