@@ -63,7 +63,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   }, [user]);
 
   // Derived state — no effect needed.
-  const favorites = user ? rawFavorites : [];
+  const favorites = useMemo(() => (user ? rawFavorites : []), [user, rawFavorites]);
   const isLoaded = !user || fetchedFor === user.id;
 
   const favoriteIds = useMemo(
