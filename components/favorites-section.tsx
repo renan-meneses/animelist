@@ -2,7 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { ChevronLeft, ChevronRight, Heart, Sparkles } from "lucide-react";
-import { malUrl, type AnimeSummary, type FavoriteDTO } from "@/lib/types";
+import { anilistUrl, type AnimeSummary, type FavoriteDTO } from "@/lib/types";
 import { useAuth } from "./auth-provider";
 import { useFavorites } from "./favorites-provider";
 import AnimeCard from "./anime-card";
@@ -10,10 +10,10 @@ import AnimeCard from "./anime-card";
 /** Maps the stored favorite snapshot back to the card-rendering shape. */
 function favoriteToSummary(favorite: FavoriteDTO): AnimeSummary {
   return {
-    malId: favorite.malId,
+    anilistId: favorite.anilistId,
     title: favorite.title,
     imageUrl: favorite.imageUrl ?? "",
-    url: favorite.url ?? malUrl(favorite.malId),
+    url: favorite.url ?? anilistUrl(favorite.anilistId),
     type: favorite.type,
     episodes: favorite.episodes,
     score: favorite.score,
@@ -144,7 +144,7 @@ export function FavoritesSection() {
           className="scrollbar-thin mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3"
         >
           {cards.map((anime) => (
-            <div key={anime.malId} className="w-[190px] shrink-0 snap-start sm:w-[215px]">
+            <div key={anime.anilistId} className="w-[190px] shrink-0 snap-start sm:w-[215px]">
               <AnimeCard anime={anime} />
             </div>
           ))}

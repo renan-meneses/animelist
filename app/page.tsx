@@ -1,5 +1,5 @@
 import { CalendarHeart, Clock4, TvMinimalPlay } from "lucide-react";
-import { currentJstWeekday } from "@/lib/jikan";
+import { currentJstWeekday } from "@/lib/anilist";
 import FavoritesSection from "@/components/favorites-section";
 import ScheduleExplorer from "@/components/schedule-explorer";
 import Footer from "@/components/footer";

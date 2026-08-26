@@ -23,11 +23,11 @@ model User {
 
 /// A snapshot of an anime saved by a user.
 /// Fields are denormalized on purpose so the dashboard can render
-/// favorite cards without hitting the Jikan API again.
+/// favorite cards without hitting the AniList API again.
 model Favorite {
   id            String   @id @default(cuid())
   userId        String
-  malId         Int // MyAnimeList ID
+  anilistId     Int      // AniList ID
   title         String
   imageUrl      String?
   url           String?
@@ -40,6 +40,6 @@ model Favorite {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([userId, malId])
+  @@unique([userId, anilistId])
   @@index([userId])
 }

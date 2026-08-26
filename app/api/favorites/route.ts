@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const SELECT_FIELDS = {
-  malId: true,
+  anilistId: true,
   title: true,
   imageUrl: true,
   url: true,
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
 }
 
 interface FavoritePayload {
-  malId?: unknown;
+  anilistId?: unknown;
   title?: unknown;
   imageUrl?: unknown;
   url?: unknown;
@@ -73,12 +73,12 @@ export async function POST(request: NextRequest) {
   }
 
   const errors: Record<string, string> = {};
-  const malId =
-    typeof body.malId === "number" && Number.isInteger(body.malId) && body.malId > 0
-      ? body.malId
+  const anilistId =
+    typeof body.anilistId === "number" && Number.isInteger(body.anilistId) && body.anilistId > 0
+      ? body.anilistId
       : null;
   const title = typeof body.title === "string" ? body.title.trim() : "";
-  if (!malId) errors.malId = "A positive integer malId is required.";
+  if (!anilistId) errors.anilistId = "A positive integer anilistId is required.";
   if (!title || title.length > 256) errors.title = "A title (max 256 chars) is required.";
 
   const broadcastDayRaw = sanitizeOptionalString(body.broadcastDay, 16)?.toLowerCase() ?? null;
@@ -103,11 +103,11 @@ export async function POST(request: NextRequest) {
   }
 
   const favorite = await prisma.favorite.upsert({
-    where: { userId_malId: { userId, malId: malId! } },
+    where: { userId_anilistId: { userId, anilistId: anilistId! } },
     update: {},
     create: {
       userId,
-      malId: malId!,
+      anilistId: anilistId!,
       title,
       imageUrl: sanitizeHttpUrl(body.imageUrl),
       url: sanitizeHttpUrl(body.url),

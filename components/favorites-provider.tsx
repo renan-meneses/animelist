@@ -8,17 +8,17 @@ interface FavoritesContextValue {
   favorites: FavoriteDTO[];
   favoriteIds: ReadonlySet<number>;
   isLoaded: boolean;
-  isFavorite: (malId: number) => boolean;
+  isFavorite: (anilistId: number) => boolean;
   /** Optimistically favorites/unfavorites an anime and syncs with the API. */
   toggleFavorite: (anime: AnimeSummary) => Promise<void>;
-  isToggling: (malId: number) => boolean;
+  isToggling: (anilistId: number) => boolean;
 }
 
 const FavoritesContext = createContext<FavoritesContextValue | null>(null);
 
 function toPayload(anime: AnimeSummary): FavoriteDTO {
   return {
-    malId: anime.malId,
+    anilistId: anime.anilistId,
     title: anime.title,
     imageUrl: anime.imageUrl || null,
     url: anime.url,
@@ -67,7 +67,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   const isLoaded = !user || fetchedFor === user.id;
 
   const favoriteIds = useMemo(
-    () => new Set(favorites.map((favorite) => favorite.malId)),
+    () => new Set(favorites.map((favorite) => favorite.anilistId)),
     [favorites],
   );
 
@@ -75,18 +75,18 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     async (anime: AnimeSummary) => {
       if (!user) return;
 
-      const wasFavorite = favoriteIds.has(anime.malId);
+      const wasFavorite = favoriteIds.has(anime.anilistId);
       // Optimistic update — reverted on failure.
       if (wasFavorite) {
-        setRawFavorites((current) => current.filter((favorite) => favorite.malId !== anime.malId));
+        setRawFavorites((current) => current.filter((favorite) => favorite.anilistId !== anime.anilistId));
       } else {
         setRawFavorites((current) => [toPayload(anime), ...current]);
       }
-      setPendingIds((current) => new Set(current).add(anime.malId));
+      setPendingIds((current) => new Set(current).add(anime.anilistId));
 
       try {
         const response = wasFavorite
-          ? await fetch(`/api/favorites/${anime.malId}`, { method: "DELETE" })
+          ? await fetch(`/api/favorites/${anime.anilistId}`, { method: "DELETE" })
           : await fetch("/api/favorites", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -99,12 +99,12 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
         setRawFavorites((current) =>
           wasFavorite
             ? [toPayload(anime), ...current]
-            : current.filter((favorite) => favorite.malId !== anime.malId),
+            : current.filter((favorite) => favorite.anilistId !== anime.anilistId),
         );
       } finally {
         setPendingIds((current) => {
           const next = new Set(current);
-          next.delete(anime.malId);
+          next.delete(anime.anilistId);
           return next;
         });
       }
@@ -117,9 +117,9 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       favorites,
       favoriteIds,
       isLoaded,
-      isFavorite: (malId) => favoriteIds.has(malId),
+      isFavorite: (anilistId) => favoriteIds.has(anilistId),
       toggleFavorite,
-      isToggling: (malId) => pendingIds.has(malId),
+      isToggling: (anilistId) => pendingIds.has(anilistId),
     }),
     [favorites, favoriteIds, isLoaded, toggleFavorite, pendingIds],
   );

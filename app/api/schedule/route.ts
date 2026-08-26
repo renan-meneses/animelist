@@ -1,14 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { currentJstWeekday, getWeeklySchedule } from "@/lib/jikan";
+import { currentJstWeekday, getWeeklySchedule } from "@/lib/anilist";
 import { isWeekday } from "@/lib/types";
 
 export const runtime = "nodejs";
 
 /**
  * GET /api/schedule?day=<weekday>
- * Cached server-side proxy for Jikan's weekly airing schedule.
- * Responses are shared across all visitors via the Next.js Data Cache,
- * keeping us comfortably within Jikan's rate limits.
+ * Cached server-side proxy for AniList's weekly airing schedule.
+ * Responses are shared across all visitors via the Next.js Data Cache.
  */
 export async function GET(request: NextRequest) {
   const requestedDay = request.nextUrl.searchParams.get("day");

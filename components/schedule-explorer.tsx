@@ -106,7 +106,7 @@ export function ScheduleExplorer({ initialDay }: ScheduleExplorerProps) {
       {!error && anime !== null && anime.length > 0 && (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {anime.map((item, index) => (
-            <AnimeCard key={item.malId} anime={item} priority={index < 5} />
+            <AnimeCard key={item.anilistId} anime={item} priority={index < 5} />
           ))}
         </div>
       )}

@@ -9,12 +9,12 @@ export function Footer() {
           release calendar &amp; dashboard.
         </p>
         <a
-          href="https://docs.api.jikan.moe/"
+          href="https://anilist.co"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 transition hover:text-zinc-300"
         >
-          Data provided by the Jikan API v4 (MyAnimeList)
+          Data provided by the AniList GraphQL API
           <ExternalLink className="h-3 w-3" aria-hidden />
         </a>
       </div>

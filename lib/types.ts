@@ -18,19 +18,27 @@ export function isWeekday(value: unknown): value is Weekday {
   return typeof value === "string" && (WEEKDAYS as readonly string[]).includes(value);
 }
 
-/** Broadcast slot exactly as reported by MyAnimeList. */
+/** Broadcast slot as reported by AniList. */
 export interface BroadcastInfo {
   /** Lowercased weekday, e.g. "monday" — null when unscheduled. */
   day: string | null;
   /** "HH:MM" in JST — null when unscheduled. */
   time: string | null;
-  /** Human readable string from MAL, e.g. "Mondays at 23:00 (JST)". */
+  /** Human readable string, e.g. "Mondays at 23:00 (JST)". */
   string: string | null;
 }
 
-/** The minimal anime shape the UI renders. Produced by lib/jikan.ts. */
+/** Streaming episode entry from AniList. */
+export interface AnilistStreamingEpisode {
+  title: string | null;
+  thumbnail: string | null;
+  site: string | null;
+  url: string | null;
+}
+
+/** The minimal anime shape the UI renders. Produced by lib/anilist.ts. */
 export interface AnimeSummary {
-  malId: number;
+  anilistId: number;
   title: string;
   imageUrl: string;
   url: string;
@@ -38,11 +46,12 @@ export interface AnimeSummary {
   episodes: number | null;
   score: number | null;
   broadcast: BroadcastInfo;
+  streamingEpisodes?: AnilistStreamingEpisode[];
 }
 
 /** Favorite record returned by /api/favorites. */
 export interface FavoriteDTO {
-  malId: number;
+  anilistId: number;
   title: string;
   imageUrl: string | null;
   url: string | null;
@@ -66,8 +75,8 @@ export interface StreamingLink {
   url: string;
 }
 
-export function malUrl(malId: number): string {
-  return `https://myanimelist.net/anime/${malId}`;
+export function anilistUrl(anilistId: number): string {
+  return `https://anilist.co/anime/${anilistId}`;
 }
 
 /** Sensible search deep-links used when an anime has no known streamer yet. */

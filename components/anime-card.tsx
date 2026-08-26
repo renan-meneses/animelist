@@ -28,14 +28,14 @@ interface AnimeCardProps {
 }
 
 /** Lazily fetches official streaming platforms when the dropdown opens. */
-function useStreamingLinks(malId: number, enabled: boolean) {
+function useStreamingLinks(anilistId: number, enabled: boolean) {
   const [links, setLinks] = useState<StreamingLink[] | null>(null);
 
   useEffect(() => {
     if (!enabled || links !== null) return;
 
     let cancelled = false;
-    fetch(`/api/streaming/${malId}`)
+    fetch(`/api/streaming/${anilistId}`)
       .then((response) => (response.ok ? response.json() : { data: [] }))
       .then((payload: { data?: StreamingLink[] }) => {
         if (!cancelled) setLinks(payload.data ?? []);
@@ -47,7 +47,7 @@ function useStreamingLinks(malId: number, enabled: boolean) {
     return () => {
       cancelled = true;
     };
-  }, [enabled, malId, links]);
+  }, [enabled, anilistId, links]);
 
   // Derived: fetching while the panel is open but no result arrived yet.
   const isLoading = enabled && links === null;
@@ -58,10 +58,10 @@ export function AnimeCard({ anime, priority = false }: AnimeCardProps) {
   const { user, openAuth } = useAuth();
   const { isFavorite, toggleFavorite, isToggling } = useFavorites();
   const [isWatchOpen, setIsWatchOpen] = useState(false);
-  const { links, isLoading } = useStreamingLinks(anime.malId, isWatchOpen);
+  const { links, isLoading } = useStreamingLinks(anime.anilistId, isWatchOpen);
 
-  const favorited = isFavorite(anime.malId);
-  const busy = isToggling(anime.malId);
+  const favorited = isFavorite(anime.anilistId);
+  const busy = isToggling(anime.anilistId);
   const broadcast = formatBroadcast(anime);
 
   // Known streamers first, then generic platform search deep-links.
@@ -151,7 +151,7 @@ export function AnimeCard({ anime, priority = false }: AnimeCardProps) {
           href={anime.url}
           target="_blank"
           rel="noopener noreferrer"
-          title={`${anime.title} on MyAnimeList`}
+          title={`${anime.title} on AniList`}
           className="line-clamp-2 min-h-[2.6rem] text-sm font-semibold leading-snug text-zinc-100 transition group-hover:text-rose-300"
         >
           {anime.title}

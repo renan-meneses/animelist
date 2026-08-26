@@ -1,7 +1,7 @@
 import type { AnimeSummary } from "./types";
 
 /**
- * Broadcast times reported by MyAnimeList are in JST (UTC+9).
+ * Broadcast times reported by AniList are in JST (UTC+9).
  * These helpers convert them to UTC and to human friendly labels.
  */
 
